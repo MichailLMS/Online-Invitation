@@ -6,50 +6,63 @@
 <title>Приглашение на свидание</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Onest:wght@400;500&display=swap">
 <style>
-:root{--bg:#f7e7e1;--ink:#2a1530;--paper:#fffaf6;--accent:#e2452f;--muted:#7a5d78;--line:#d9b9b0;
+:root{--bg:#f7e7e1;--ink:#2a1530;--paper:#fffaf6;--accent:#e2452f;--muted:#7a5d78;--line:#d9b9b0;--glow:#ffd9cf;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1f1024;--ink:#f8e9e4;--paper:#2f1b36;--accent:#ff6a52;--muted:#c3a4c0;--line:#523660;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#1f1024;--ink:#f8e9e4;--paper:#2f1b36;--accent:#ff6a52;--muted:#c3a4c0;--line:#523660;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1f1024;--ink:#f8e9e4;--paper:#2f1b36;--accent:#ff6a52;--muted:#c3a4c0;--line:#523660;--glow:#4a2a55;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1f1024;--ink:#f8e9e4;--paper:#2f1b36;--accent:#ff6a52;--muted:#c3a4c0;--line:#523660;--glow:#4a2a55;color-scheme:dark}
 *,*::before,*::after{box-sizing:border-box}
 html,body{height:100%;margin:0}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{background:var(--bg);color:var(--ink);font-family:Onest,system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
-.app{height:100%;position:relative;max-width:480px;margin:0 auto}
-.page{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:28px 26px 96px;opacity:0;visibility:hidden;transform:translateX(40px);transition:opacity .4s,transform .4s,visibility 0s .4s}
+body{background:radial-gradient(circle at 50% 38%,var(--glow),var(--bg) 70%);color:var(--ink);font-family:Onest,system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.app{height:100%;position:relative;max-width:480px;margin:0 auto;z-index:2}
+.page{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:40px 26px 100px;opacity:0;visibility:hidden;transform:translateX(40px);transition:opacity .4s,transform .4s,visibility 0s .4s}
 .page.on{opacity:1;visibility:visible;transform:none;transition:opacity .4s,transform .4s}
 .page.out{transform:translateX(-40px)}
-h1,h2{font-family:Unbounded,Onest,sans-serif;font-weight:800;line-height:1.18;letter-spacing:-.01em;margin:0}
-h1{font-size:clamp(28px,8.4vw,38px)}
-h2{font-size:clamp(24px,7vw,32px)}
+h1,h2{font-family:Unbounded,Onest,sans-serif;font-weight:800;line-height:1.2;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(27px,8vw,36px)}
+h2{font-size:clamp(23px,6.6vw,30px)}
 .sub{color:var(--muted);font-size:16px;margin:18px 0 0}
-.big{font-family:Unbounded,sans-serif;font-weight:800;font-size:clamp(44px,15vw,64px);color:var(--accent);margin:20px 0 0;line-height:1}
-.date{font-size:20px;font-weight:500;margin:10px 0 0}
-.btns{display:flex;gap:12px;margin-top:34px;height:54px}
+.badge{font-size:72px;line-height:1;margin-bottom:22px;animation:pop 2.4s ease-in-out infinite}
+.big{font-family:Unbounded,sans-serif;font-weight:800;font-size:clamp(48px,16vw,68px);color:var(--accent);margin:22px 0 0;line-height:1}
+.date{font-size:20px;font-weight:500;margin:14px 0 0;line-height:1.35}
+.date b{display:block;font-weight:500;color:var(--accent);font-size:22px}
+.btns{display:flex;gap:12px;margin-top:36px;height:54px;width:100%}
 button{font:inherit;font-weight:500;font-size:17px;border-radius:14px;border:2px solid var(--ink);padding:0 22px;height:54px;cursor:pointer;color:var(--ink);background:transparent}
 button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .yes{background:var(--accent);color:#fff;border-color:var(--accent);flex:1;transition:transform .15s}
-#no{position:relative;z-index:5}
+#no{position:relative;z-index:5;min-width:120px}
 #no.run{position:fixed;transition:left .25s,top .25s}
 .next{position:absolute;left:26px;right:26px;bottom:calc(32px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);width:calc(100% - 52px)}
-.dots{position:absolute;top:calc(18px + env(safe-area-inset-top,0px));left:0;right:0;display:flex;justify-content:center;gap:8px}
+.dots{position:absolute;top:calc(18px + env(safe-area-inset-top,0px));left:0;right:0;display:flex;justify-content:center;gap:8px;z-index:3}
 .dots i{width:8px;height:8px;border-radius:50%;background:var(--line);transition:all .3s}
 .dots i.on{background:var(--accent);width:24px;border-radius:4px}
-.route{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:16px}
-.route li{display:flex;align-items:center;gap:18px;background:var(--paper);border:2px solid var(--ink);border-radius:16px;padding:14px 18px;font-size:18px;font-weight:500}
-.route .st{font-size:44px;line-height:1;flex:none;width:56px;text-align:center}
+.route{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:14px;width:100%;position:relative}
+.route li{display:flex;align-items:center;justify-content:center;gap:16px;background:var(--paper);border:2px solid var(--ink);border-radius:20px;padding:14px 18px;font-size:18px;font-weight:500;box-shadow:4px 4px 0 var(--accent);position:relative}
+.route .st{font-size:44px;line-height:1;flex:none}
+.route .t{flex:1;text-align:left}
+.route .n{position:absolute;top:-12px;left:-8px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-size:14px;display:grid;place-items:center;border:2px solid var(--ink)}
 .route li:nth-child(1) .st{transform:rotate(-8deg)}
 .route li:nth-child(2) .st{transform:rotate(6deg)}
 .route li:nth-child(3) .st{transform:rotate(-5deg)}
-.heart{font-size:64px;line-height:1;margin-bottom:22px}
-.final{margin-top:26px;padding-top:22px;border-top:2px dashed var(--ink);font-size:18px;line-height:1.45}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.final{margin-top:26px;padding:20px 18px;border:2px dashed var(--ink);border-radius:20px;font-size:18px;line-height:1.45;background:var(--paper)}
+.d{position:absolute;pointer-events:none;line-height:1;animation:float 4s ease-in-out infinite;opacity:.95}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-14px) rotate(6deg)}}
+@keyframes pop{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
+<canvas id="fx" aria-hidden="true"></canvas>
 <div class="app" id="app">
   <div class="dots" id="dots"></div>
 
   <section class="page on">
+    <span class="d" style="top:11%;left:8%;font-size:34px">💖</span>
+    <span class="d" style="top:15%;right:9%;font-size:28px;animation-delay:-1s">✨</span>
+    <span class="d" style="bottom:14%;left:10%;font-size:30px;animation-delay:-2s">🌸</span>
+    <span class="d" style="bottom:11%;right:8%;font-size:36px;animation-delay:-3s">🎈</span>
+    <div class="badge">💌</div>
     <h1>Согласна ли ты пойти со мной на свидание?</h1>
     <div class="btns" id="btns">
       <button class="yes" id="yes" type="button">Да</button>
@@ -58,30 +71,46 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
   </section>
 
   <section class="page">
+    <span class="d" style="top:10%;left:7%;font-size:36px">🎉</span>
+    <span class="d" style="top:12%;right:8%;font-size:34px;animation-delay:-1.5s">🥳</span>
+    <span class="d" style="bottom:20%;left:9%;font-size:30px;animation-delay:-2.5s">✨</span>
+    <span class="d" style="bottom:18%;right:9%;font-size:32px;animation-delay:-.5s">💖</span>
+    <div class="badge">🥰</div>
     <h1>Я очень рад, что ты согласилась</h1>
     <p class="sub">Хотя я и не сомневался, что согласишься)</p>
     <button class="next" type="button">Дальше</button>
   </section>
 
   <section class="page">
+    <span class="d" style="top:11%;left:9%;font-size:32px">🌙</span>
+    <span class="d" style="top:14%;right:10%;font-size:28px;animation-delay:-1s">⭐</span>
+    <span class="d" style="bottom:21%;left:8%;font-size:28px;animation-delay:-2s">✨</span>
+    <span class="d" style="bottom:19%;right:9%;font-size:32px;animation-delay:-3s">💫</span>
+    <div class="badge">⏰</div>
     <h2>Будь готова к этому времени, я зайду за тобой</h2>
     <div class="big">19:00</div>
-    <p class="date">6 декабря 2026</p>
+    <p class="date"><b>в воскресенье</b>6 декабря 2026</p>
     <button class="next" type="button">Дальше</button>
   </section>
 
   <section class="page">
+    <span class="d" style="top:9%;left:7%;font-size:28px">✨</span>
+    <span class="d" style="top:10%;right:8%;font-size:30px;animation-delay:-1.5s">🧭</span>
     <h2>Маршрут прогулки</h2>
     <ul class="route">
-      <li><span class="st">👖</span>За подарком</li>
-      <li><span class="st">🔐</span>Дана Молл</li>
-      <li><span class="st">🤗</span>Прогулка с душевными разговорами</li>
+      <li><span class="n">1</span><span class="st">👖</span><span class="t">За подарком</span></li>
+      <li><span class="n">2</span><span class="st">🔐</span><span class="t">Дана Молл</span></li>
+      <li><span class="n">3</span><span class="st">🤗</span><span class="t">Прогулка с душевными разговорами</span></li>
     </ul>
     <button class="next" type="button">Дальше</button>
   </section>
 
   <section class="page">
-    <div class="heart">💌</div>
+    <span class="d" style="top:9%;left:8%;font-size:34px">🌷</span>
+    <span class="d" style="top:11%;right:9%;font-size:30px;animation-delay:-1s">✨</span>
+    <span class="d" style="bottom:9%;left:12%;font-size:30px;animation-delay:-2s">💖</span>
+    <span class="d" style="bottom:8%;right:11%;font-size:32px;animation-delay:-3s">😊</span>
+    <div class="badge">💝</div>
     <h2>Возьми с собой хорошее настроение и красивую улыбку</h2>
     <p class="final">Я очень рад, что ты согласилась, и зайду за тобой в воскресенье в назначенное время.</p>
   </section>
@@ -91,27 +120,64 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
   var pages=[].slice.call(document.querySelectorAll('.page')),cur=0;
   var dots=document.getElementById('dots');
   pages.forEach(function(){dots.appendChild(document.createElement('i'));});
-  function show(i){
-    pages[cur].classList.remove('on');pages[cur].classList.add('out');
-    var old=pages[cur];setTimeout(function(){old.classList.remove('out');},400);
-    cur=i;pages[cur].classList.add('on');paint();
-  }
   function paint(){[].forEach.call(dots.children,function(d,i){d.className=i===cur?'on':'';});}
   paint();
+
+  /* fireworks */
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cv=document.getElementById('fx'),ctx=cv.getContext('2d'),parts=[],running=false,until=0,lastBurst=0;
+  var cols=['#ff4d6d','#ffb703','#ffd166','#06d6a0','#4cc9f0','#b388ff','#ff8fab'];
+  function W(){return window.innerWidth}function H(){return window.innerHeight}
+  function size(){var d=window.devicePixelRatio||1;cv.width=W()*d;cv.height=H()*d;ctx.setTransform(d,0,0,d,0,0);}
+  size();window.addEventListener('resize',size);
+  function pick(){return cols[Math.floor(Math.random()*cols.length)];}
+  function burst(x,y){
+    var c=pick(),c2=pick();
+    for(var i=0;i<70;i++){var a=Math.random()*6.283,s=1+Math.random()*4.6;
+      parts.push({k:0,x:x,y:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,g:.05,l:1,dec:.008+Math.random()*.01,c:i%3?c:c2,r:1.8+Math.random()*1.8});}
+  }
+  function confetti(n){
+    for(var i=0;i<n;i++)parts.push({k:1,x:Math.random()*W(),y:-10-Math.random()*H()*.4,vx:(Math.random()-.5)*2,vy:2+Math.random()*3,g:.02,l:1,dec:.003,c:pick(),w:6+Math.random()*6,h:4+Math.random()*5,rot:Math.random()*6,vr:(Math.random()-.5)*.3});
+  }
+  function loop(){
+    var now=Date.now();
+    ctx.clearRect(0,0,W(),H());
+    if(now<until&&now-lastBurst>480){lastBurst=now;burst(W()*(.15+Math.random()*.7),H()*(.12+Math.random()*.4));}
+    parts=parts.filter(function(p){return p.l>0&&p.y<H()+30;});
+    parts.forEach(function(p){
+      p.vy+=p.g;p.x+=p.vx;p.y+=p.vy;p.l-=p.dec;
+      ctx.globalAlpha=Math.max(p.l,0);ctx.fillStyle=p.c;
+      if(p.k===0){p.vx*=.985;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.283);ctx.fill();}
+      else{p.rot+=p.vr;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);ctx.restore();}
+    });
+    ctx.globalAlpha=1;
+    if(parts.length||now<until)requestAnimationFrame(loop);else running=false;
+  }
+  function party(ms,conf){
+    if(reduce)return;
+    until=Date.now()+ms;if(conf)confetti(conf);
+    if(!running){running=true;requestAnimationFrame(loop);}
+  }
+
+  function show(i){
+    var old=pages[cur];old.classList.remove('on');old.classList.add('out');
+    setTimeout(function(){old.classList.remove('out');},400);
+    cur=i;pages[cur].classList.add('on');paint();
+    if(i===1)party(6500,110);
+    if(i===4)party(3000,60);
+  }
   document.getElementById('yes').addEventListener('click',function(){show(1);});
   [].forEach.call(document.querySelectorAll('.next'),function(b){b.addEventListener('click',function(){show(cur+1);});});
 
   var no=document.getElementById('no'),yes=document.getElementById('yes'),n=0;
-  var labels=['Нет','Точно?','Ну пожалуйста','Не промахнись','Лучше нажми «Да»'];
+  var labels=['Нет','Точно?','Промахнулась','Пробуй ещё','Не туда жмёшь'];
   function dodge(e){
     if(e){e.preventDefault();}
     n++;
-    var w=no.offsetWidth,h=no.offsetHeight;
-    var vw=window.innerWidth,vh=window.innerHeight;
     no.classList.add('run');
     no.textContent=labels[Math.min(n,labels.length-1)];
-    w=no.offsetWidth;
-    var x=16+Math.random()*(vw-w-32),y=80+Math.random()*(vh-h-160);
+    var w=no.offsetWidth,h=no.offsetHeight;
+    var x=16+Math.random()*(window.innerWidth-w-32),y=80+Math.random()*(window.innerHeight-h-160);
     no.style.left=x+'px';no.style.top=y+'px';
     yes.style.transform='scale('+Math.min(1+n*.04,1.15)+')';
   }
